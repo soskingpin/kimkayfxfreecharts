@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="KimKayFX Free Charts — live Deriv markets, professional charting and saved layouts." />
+  <title>KimKayFX Free Charts</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; color: #111827; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    #app { height: 100%; display: flex; flex-direction: column; }
+    .brandbar { height: 54px; flex: 0 0 54px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #e5e7eb; background: #fff; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #111827; color: white; font-weight: 800; font-size: 13px; letter-spacing: -.7px; }
+    .brand { font-weight: 750; font-size: 15px; letter-spacing: -.35px; }
+    .sub { color: #6b7280; font-size: 11px; margin-top: 1px; }
+    .status { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #64748b; font-size: 11px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+    #chart { min-height: 0; flex: 1; }
+    @media(max-width:600px) { .brandbar { height: 48px; flex-basis: 48px; padding: 0 10px; } .sub { display:none; } }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="brandbar">
+      <div class="mark">KK</div>
+      <div><div class="brand">KimKayFX Free Charts</div><div class="sub">Chart the markets. Build your edge.</div></div>
+      <div class="status"><span class="dot"></span><span>Deriv market feed</span></div>
+    </header>
+    <main id="chart" aria-label="KimKayFX chart workspace"></main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
