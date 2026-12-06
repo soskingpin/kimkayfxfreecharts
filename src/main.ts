@@ -8,7 +8,7 @@ const storage: WorkspaceStorage = {
 };
 
 const workspace = new VelaWorkspace('#chart', {
-  layout: '1',
+  layout: false,
   symbol: 'deriv:frxEURUSD',
   timeframe: '60',
   bars: 500,
@@ -22,10 +22,21 @@ const workspace = new VelaWorkspace('#chart', {
   timezone: 'Etc/UTC'
 });
 
+const message = document.querySelector<HTMLDivElement>('#chart-message');
+if (message) message.remove();
+
 void workspace.chart.ready().then(() => {
-  console.info('[KimKayFX] Chart ready — Deriv market feed connected.');
+  console.info('[KimKayFX] Chart ready.');
 }).catch((error: unknown) => {
   console.error('[KimKayFX] Chart initialization:', error);
+  const host = document.querySelector<HTMLElement>('#chart');
+  if (host) {
+    const panel = document.createElement('div');
+    panel.id = 'chart-message';
+    panel.className = 'error';
+    panel.textContent = 'Deriv chart could not load: ' + (error instanceof Error ? error.message : String(error));
+    host.append(panel);
+  }
 });
 
 (window as Window & { kimkayfx?: VelaWorkspace }).kimkayfx = workspace;
