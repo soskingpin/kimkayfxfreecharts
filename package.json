@@ -1,0 +1,19 @@
+{
+  "name": "kimkayfx-free-charts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KimKayFX Free Charts powered by the Vela charting engine and Deriv market data",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@luxalgo/vela": "0.11.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.1.5"
+  }
+}
