@@ -9,7 +9,7 @@ const storage: WorkspaceStorage = {
 
 const workspace = new VelaWorkspace('#chart', {
   layout: '1',
-  symbol: 'frxEURUSD',
+  symbol: 'deriv:frxEURUSD',
   timeframe: '60',
   bars: 500,
   live: true,
