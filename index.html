@@ -16,8 +16,10 @@
     .sub { color: #6b7280; font-size: 11px; margin-top: 1px; }
     .status { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #64748b; font-size: 11px; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
-    #chart { min-height: 0; flex: 1; }
-    @media(max-width:600px) { .brandbar { height: 48px; flex-basis: 48px; padding: 0 10px; } .sub { display:none; } }
+    #chart { min-height: 0; height: calc(100vh - 54px); height: calc(100dvh - 54px); flex: 1 1 auto; position: relative; overflow: hidden; }
+    @media(max-width:600px) { .brandbar { height: 48px; flex-basis: 48px; padding: 0 10px; } .sub { display:none; } #chart { height: calc(100vh - 48px); height: calc(100dvh - 48px); } }
+    #chart-message { margin: 24px auto; max-width: 520px; padding: 16px; color: #475569; font-size: 14px; line-height: 1.5; text-align: center; }
+    #chart-message.error { margin: 16px; max-width: none; border: 1px solid #fecaca; border-radius: 10px; background: #fef2f2; color: #991b1b; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -27,7 +29,17 @@
       <div><div class="brand">KimKayFX Free Charts</div><div class="sub">Chart the markets. Build your edge.</div></div>
       <div class="status"><span class="dot"></span><span>Deriv market feed</span></div>
     </header>
-    <main id="chart" aria-label="KimKayFX chart workspace"></main>
+    <main id="chart" aria-label="KimKayFX chart workspace"><div id="chart-message">Starting KimKayFX chart…</div></main>
+  <script>
+    window.addEventListener("error", function (event) {
+      var box = document.getElementById("chart-message");
+      if (box) { box.className = "error"; box.textContent = "Chart startup error: " + (event.message || "Unknown JavaScript error") + (event.filename ? "\\n" + event.filename + ":" + event.lineno : ""); }
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      var box = document.getElementById("chart-message");
+      if (box) { box.className = "error"; box.textContent = "Chart startup error: " + String(event.reason && (event.reason.stack || event.reason.message) || event.reason); }
+    });
+  </script>
   </div>
   <script type="module" src="/src/main.ts"></script>
 </body>
