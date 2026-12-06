@@ -23,9 +23,8 @@ const workspace = new VelaWorkspace('#chart', {
 });
 
 const message = document.querySelector<HTMLDivElement>('#chart-message');
-if (message) message.remove();
-
 void workspace.chart.ready().then(() => {
+  message?.remove();
   console.info('[KimKayFX] Chart ready.');
 }).catch((error: unknown) => {
   console.error('[KimKayFX] Chart initialization:', error);
@@ -35,7 +34,7 @@ void workspace.chart.ready().then(() => {
     panel.id = 'chart-message';
     panel.className = 'error';
     panel.textContent = 'Deriv chart could not load: ' + (error instanceof Error ? error.message : String(error));
-    host.append(panel);
+    if (message) { message.className = 'error'; message.textContent = panel.textContent; } else host.append(panel);
   }
 });
 
