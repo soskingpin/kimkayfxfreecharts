@@ -1,0 +1,12 @@
+Vela
+Copyright (c) 2026 LuxAlgo
+https://velacharts.dev
+
+This product includes the Vela charting library, developed by LuxAlgo.
+
+The Vela charting library renders its own visible attribution mark linking to
+the Vela project page. This attribution must remain visible on every screen
+where Vela charts are displayed unless an equivalent Vela name and link are
+provided elsewhere on that screen.
+
+Vela is distributed under the Apache License, Version 2.0.
