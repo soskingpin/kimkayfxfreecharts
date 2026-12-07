@@ -14,7 +14,7 @@
     .mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #111827; color: white; font-weight: 800; font-size: 13px; letter-spacing: -.7px; }
     .brand { font-weight: 750; font-size: 15px; letter-spacing: -.35px; }
     .sub { color: #6b7280; font-size: 11px; margin-top: 1px; }
-    .status { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #64748b; font-size: 11px; }
+    .academy-link { margin-left: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 11px; color: #166534; font-size: 11px; font-weight: 750; text-decoration: none; white-space: nowrap; }\n    .status { margin-left: 0; display: flex; align-items: center; gap: 7px; color: #64748b; font-size: 11px; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
     #chart { min-height: 0; height: calc(100vh - 54px); height: calc(100dvh - 54px); flex: 1 1 auto; position: relative; overflow: hidden; }
     @media(max-width:600px) { .brandbar { height: 48px; flex-basis: 48px; padding: 0 10px; } .sub { display:none; } #chart { height: calc(100vh - 48px); height: calc(100dvh - 48px); } }
@@ -27,7 +27,7 @@
     <header class="brandbar">
       <div class="mark">KK</div>
       <div><div class="brand">KimKayFX Free Charts</div><div class="sub">Chart the markets. Build your edge.</div></div>
-      <div class="status"><span class="dot"></span><span>Deriv market feed</span></div>
+      <a class="academy-link" href="./academy/">Academy ↗</a>\n      <div class="status"><span class="dot"></span><span>Deriv market feed</span></div>
     </header>
     <main id="chart" aria-label="KimKayFX chart workspace"><div id="chart-message">Starting KimKayFX chart…</div></main>
   <script>
